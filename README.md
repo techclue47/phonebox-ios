@@ -122,6 +122,31 @@ PhoneBox Starter (Mac) liest sie lokal ──▶ claude -p … (im Chat-Ordner) 
   installiert (Einstellungen am Mac), erscheinen Rückfragen als Erlauben/Ablehnen-Karte auf dem iPhone.
 - Voraussetzung: Das iPhone ist per WLAN gekoppelt, und der PhoneBox Starter läuft auf dem Mac.
 
+## PhoneBox Server (Mac-App)
+
+`mac-server/` ist die vollwertige Mac-App für den Server-Teil: ein Fenster **und** ein Menüleisten-Symbol. Sie startet,
+stoppt und überwacht den PhoneBox-Agenten (den Server, mit dem sich das iPhone verbindet) und zeigt alles an einem Ort:
+
+- **Übersicht:** läuft der Server, Version, Mac-Name (`Mein-MacBook.local`) und die Adressen, unter denen das iPhone den
+  Mac erreicht (WLAN/LAN und Tailscale), Start/Stopp/Neustart, „beim Anmelden öffnen“ und „Agent automatisch starten“.
+- **Kopplung & Einstellungen:** die Einstellungsseite des Agenten direkt im Fenster, inklusive **QR-Code** zum Koppeln
+  des iPhones per WLAN. Sie wird nicht nachgebaut und passt deshalb immer zum installierten Agenten.
+- **Claude-Chat:** Chat fürs iPhone an/aus, Chat-Ordner, Projektordner, „Claude darf Dateien bearbeiten“, Antworten auf Deutsch.
+- **Log:** das Agent-Log live, mit Kopieren und „Im Finder zeigen“.
+
+```bash
+mac-server/build.sh --install
+```
+
+Das baut `PhoneBox Server.app` (Apple Silicon und Intel), kopiert sie nach `~/Applications` und öffnet sie. Für einen Mac,
+der nach dem Einschalten von selbst für das iPhone da sein soll: in der Übersicht beide Schalter unter „Automatisch
+starten“ einschalten. Schließt du das Fenster, läuft der Server im Menüleisten-Symbol weiter; „Server-App beenden“
+lässt den Agenten laufen, „Agent stoppen und beenden“ stoppt beides.
+
+Die Server-App **ersetzt den PhoneBox Starter** (gleicher Code für Agent-Steuerung und Claude-Chat). Beim ersten Start
+bietet sie an, einen noch laufenden Starter zu beenden, weil sonst beide die Chat-Nachrichten des iPhones beantworten.
+Voraussetzung ist wie beim Starter, dass der PhoneBox-Agent unter `~/Library/Application Support/PhoneBox` installiert ist.
+
 ## PhoneBox Starter (Mac)
 
 `mac-starter/` ist eine kleine Menüleisten-App für den Mac, die den PhoneBox-Agenten (den Server, mit dem sich das
