@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(ROOT, "PhoneBox")
 RES = os.path.join(APP, "Resources")
 
-BUNDLE_ID = "net.oxog.phonebox.deskpanel.ios"
+BUNDLE_ID = "net.bkriegeskotte.phonebox"
 VERSION = "0.9.32"  # the Android app this port follows (the agent compares it with its own release)
 
 # ---------------------------------------------------------------------------------------------------------- strings

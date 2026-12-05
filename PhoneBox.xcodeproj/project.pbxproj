@@ -418,7 +418,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = PhoneBox/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = net.oxog.phonebox.deskpanel.ios;
+				PRODUCT_BUNDLE_IDENTIFIER = net.bkriegeskotte.phonebox;
 				PRODUCT_NAME = PhoneBox;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				ENABLE_PREVIEWS = NO;
@@ -432,7 +432,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = PhoneBox/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = net.oxog.phonebox.deskpanel.ios;
+				PRODUCT_BUNDLE_IDENTIFIER = net.bkriegeskotte.phonebox;
 				PRODUCT_NAME = PhoneBox;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				ENABLE_PREVIEWS = NO;
@@ -445,7 +445,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = PhoneBoxControls/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = net.oxog.phonebox.deskpanel.ios.controls;
+				PRODUCT_BUNDLE_IDENTIFIER = net.bkriegeskotte.phonebox.controls;
 				PRODUCT_NAME = PhoneBoxControls;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				SKIP_INSTALL = YES;
@@ -460,7 +460,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = PhoneBoxControls/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = net.oxog.phonebox.deskpanel.ios.controls;
+				PRODUCT_BUNDLE_IDENTIFIER = net.bkriegeskotte.phonebox.controls;
 				PRODUCT_NAME = PhoneBoxControls;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				SKIP_INSTALL = YES;

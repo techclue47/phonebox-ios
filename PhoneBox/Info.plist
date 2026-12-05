@@ -41,7 +41,7 @@
     <key>CFBundleURLTypes</key>
     <array>
         <dict>
-            <key>CFBundleURLName</key><string>net.oxog.phonebox.deskpanel.ios.pair</string>
+            <key>CFBundleURLName</key><string>net.bkriegeskotte.phonebox.pair</string>
             <key>CFBundleURLSchemes</key>
             <array><string>phonebox</string></array>
         </dict>

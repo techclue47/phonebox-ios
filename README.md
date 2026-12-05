@@ -29,7 +29,7 @@ Kotlin steckt:
 
 2. **Apple-ID hinzufügen** (einmalig, eine kostenlose Apple-ID reicht): Xcode › Settings › Accounts › „+“ › Apple ID.
 3. Links das Projekt **PhoneBox** › Target **PhoneBox** › **Signing & Capabilities** › bei **Team** deine Apple-ID
-   („Personal Team“) wählen. Falls die Bundle-ID schon vergeben ist, `net.oxog.phonebox.deskpanel.ios` z. B. um
+   („Personal Team“) wählen. Falls die Bundle-ID schon vergeben ist, `net.bkriegeskotte.phonebox` z. B. um
    deinen Namen ergänzen.
 4. iPhone per Kabel oder WLAN verbinden, oben als Ziel dein iPhone wählen und **▶ Run** (⌘R).
 5. Auf dem iPhone beim ersten Mal:
