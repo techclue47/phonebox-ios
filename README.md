@@ -1,7 +1,7 @@
 # PhoneBox für iPhone
 
 iOS-Version der PhoneBox-Android-App (https://github.com/ersinkoc/phonebox, MIT, aktuell Version **0.9.32**), gebaut für das iPhone 13
-(läuft auf jedem iPhone mit iOS 16 oder neuer).
+(läuft auf jedem iPhone mit iOS 15 oder neuer, auch auf einem iPhone SE der ersten Generation oder einem iPhone 6s).
 
 Die Oberfläche ist **1:1 dieselbe**: Das komplette Panel der Android-App (`PhoneBox/Resources/www`, 129 Widgets,
 Templates, alle Sprachen) läuft unverändert. Neu geschrieben (Swift) ist nur die native Hülle, die bei Android in
@@ -33,7 +33,8 @@ Kotlin steckt:
    deinen Namen ergänzen.
 4. iPhone per Kabel oder WLAN verbinden, oben als Ziel dein iPhone wählen und **▶ Run** (⌘R).
 5. Auf dem iPhone beim ersten Mal:
-   - **Entwicklermodus** einschalten: Einstellungen › Datenschutz & Sicherheit › Entwicklermodus › an (Neustart).
+   - **Entwicklermodus** einschalten (nur ab iOS 16; unter iOS 15 gibt es ihn nicht und er wird nicht gebraucht):
+     Einstellungen › Datenschutz & Sicherheit › Entwicklermodus › an (Neustart).
    - Dem Entwickler vertrauen: Einstellungen › Allgemein › VPN & Geräteverwaltung › deine Apple-ID › Vertrauen.
 
 Mit einer kostenlosen Apple-ID läuft die Signatur nach **7 Tagen** ab; dann einfach in Xcode erneut ▶ Run drücken.
