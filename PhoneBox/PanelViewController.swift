@@ -351,20 +351,37 @@ final class PanelViewController: UIViewController, WKNavigationDelegate, WKUIDel
         let wanted = ["portrait", "auto"].contains(mode) ? mode : "landscape"
         guard wanted != orientationMode else { return }
         orientationMode = wanted
-        setNeedsUpdateOfSupportedInterfaceOrientations()
-        if let scene = view.window?.windowScene {
-            scene.requestGeometryUpdate(.iOS(interfaceOrientations: supportedInterfaceOrientations)) { _ in }
+        refreshOrientations()
+        requestGeometry(supportedInterfaceOrientations)
+    }
+
+    /// iOS 16+ asks the scene; iOS 15 has no such API, so it nudges the device orientation and re-reads the mask.
+    private func refreshOrientations() {
+        if #available(iOS 16.0, *) {
+            setNeedsUpdateOfSupportedInterfaceOrientations()
+        } else {
+            UIViewController.attemptRotationToDeviceOrientation()
         }
     }
 
     private func requestGeometry(_ mask: UIInterfaceOrientationMask) {
-        view.window?.windowScene?.requestGeometryUpdate(.iOS(interfaceOrientations: mask)) { _ in }
+        if #available(iOS 16.0, *) {
+            view.window?.windowScene?.requestGeometryUpdate(.iOS(interfaceOrientations: mask)) { _ in }
+        } else {
+            let target: UIInterfaceOrientation
+            if mask == .portrait { target = .portrait }
+            else if mask.contains(.landscapeRight) { target = .landscapeRight }
+            else if mask.contains(.landscapeLeft) { target = .landscapeLeft }
+            else { UIViewController.attemptRotationToDeviceOrientation(); return }
+            UIDevice.current.setValue(target.rawValue, forKey: "orientation")
+            UIViewController.attemptRotationToDeviceOrientation()
+        }
     }
 
     /// The chat opens or closes. Opening follows how the phone is held; closing returns to the panel's orientation.
     private func chatVisibility(_ open: Bool) {
         chatVisible = open
-        setNeedsUpdateOfSupportedInterfaceOrientations()
+        refreshOrientations()
         if open {
             switch UIDevice.current.orientation {
             case .portrait: requestGeometry(.portrait)
